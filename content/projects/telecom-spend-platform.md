@@ -26,4 +26,4 @@ Monthly financial reporting became automated, removing the need to hire **7 addi
 
 ## Bringing the team along
 
-I was the only technical member of a team of two. I explained data concepts in plain language and wrote documentation in Confluence, so my colleagues could read the dashboards on their own, raise data issues, and explain spend figures to leadership without me in the room.
+I was the only technical member of a five-person team. I explained data concepts in plain language and wrote documentation in Confluence, so my four non-technical colleagues could read the dashboards on their own, raise data issues, and explain spend figures to leadership without me in the room.

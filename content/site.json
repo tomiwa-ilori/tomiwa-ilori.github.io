@@ -19,7 +19,7 @@
       "label": "threat-detection accuracy from model upgrades at Logically"
     },
     {
-      "value": "8+ yrs",
+      "value": "9+ yrs",
       "label": "building data and ML systems in production"
     }
   ],
@@ -30,7 +30,7 @@
       "team": "Ads Intelligence",
       "start": "Jan 2026",
       "end": "Present",
-      "summary": "Built the daily bid tracking pipeline the product team uses to guide bid pricing, and designed a bid recommendation system on its findings. Improved the click-prediction model and made the service faster with more capacity using ONNX and async FastAPI on Kubernetes. Built a CLIP model that predicts ad-image clickability, a Moondream2 image-understanding service, and the team's first agentic AI assistant. Now building a smart alerting service that turns the many alerts one outage triggers into a single clear alert."
+      "summary": "Built the daily bid tracking pipeline the product team uses to guide bid pricing, and designed a bid recommendation system on its findings. Improved the click-prediction model and made the service faster with more capacity using ONNX and async FastAPI on Kubernetes. Built a CLIP model that predicts ad-image clickability, a Moondream2 image-understanding service, and the team's first agentic AI assistant. Updated the ClickHouse schema across distributed tables and materialized views to add website-level reporting, with no disruption to existing reports. Now building a smart alerting service that turns the many alerts one outage triggers into a single clear alert."
     },
     {
       "role": "Sr. Data Engineer",
@@ -38,7 +38,7 @@
       "team": "Ministry of Citizens' Services",
       "start": "Feb 2024",
       "end": "Mar 2026",
-      "summary": "Led the Data Management Platform for C$1.5B in telecom spend across 13 entities, automating reporting that would otherwise have needed 7 more analysts. Event-driven ETL on AWS (S3, Glue, Lambda, Athena) with Terraform and Power BI reporting for leadership. As the only technical member of a team of 2, I taught data concepts in plain language so the team could read dashboards and explain spend on their own."
+      "summary": "Led the Data Management Platform for C$1.5B in telecom spend across 13 entities, automating reporting that would otherwise have needed 7 more analysts. Event-driven ETL on AWS (S3, Glue, Lambda, Athena) with Terraform and Power BI reporting for leadership. As the only technical member of a five-person team, I explained data concepts in plain language and wrote documentation so my four colleagues could read dashboards, raise data issues and explain spend to leadership on their own."
     },
     {
       "role": "Sr. Data Engineer",
