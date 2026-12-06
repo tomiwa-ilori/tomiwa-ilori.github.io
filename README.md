@@ -11,6 +11,7 @@ My personal site: portfolio, project case studies and blog. It's plain HTML and 
 | Blog posts | `content/posts/*.md` |
 | Resume download | `static/resume.pdf` |
 | Styles | `static/assets/style.css` |
+| Project illustrations | `visuals.mjs` (one drawing per project, keyed by file name) |
 
 ## Write a new blog post
 
@@ -34,7 +35,7 @@ You can do all of this in the GitHub web editor with no local setup: open `conte
 
 ## Add a project
 
-Same idea in `content/projects/`. The header takes `title`, `org`, `period`, `order` (position on the home page), `summary`, `stack` (comma-separated) and an optional `status`.
+Same idea in `content/projects/`. The header takes `title`, `org`, `period`, `order` (position on the home page), `tagline` (one line shown on the card), `summary`, `stack` (comma-separated) and an optional `status`.
 
 ## Preview locally
 

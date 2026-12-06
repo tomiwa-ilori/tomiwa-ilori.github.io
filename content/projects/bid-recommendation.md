@@ -3,6 +3,7 @@ title: Bid recommendation
 org: Aylo · Ads Intelligence
 period: 2026
 order: 2
+tagline: The lowest bid that still wins a target share of auctions.
 summary: Telling an advertiser the lowest bid they need to win a target share of auctions, built on what our bid tracking revealed.
 stack: Python, XGBoost, ClickHouse, FastAPI, Kubernetes
 status: Designed

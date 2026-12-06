@@ -3,6 +3,7 @@ title: Who's winning our auctions
 org: Aylo · Ads Intelligence
 period: 2026
 order: 1
+tagline: Who won each auction, who beat us, and by how much. Every day.
 summary: A daily bid tracking pipeline that shows, for every ad bid, whether it won or lost and by how much, and changed how the team thinks about bid pricing.
 stack: ClickHouse, Airflow, SQL, Python, Power BI
 ---
