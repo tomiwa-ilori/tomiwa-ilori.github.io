@@ -3,6 +3,7 @@ title: A single view of C$1.5B in telecom spend
 org: BC Public Service · Ministry of Citizens' Services
 period: 2024–2026
 order: 6
+category: Enterprise data platforms
 tagline: C$1.5B in telecom spend across 13 entities, in one governed view.
 summary: A data management platform that consolidated telecom spend across 13 public-sector entities and automated reporting that would otherwise have needed 7 more analysts.
 stack: Python, AWS S3, Glue, Lambda, Athena, Parquet, Terraform, Power BI

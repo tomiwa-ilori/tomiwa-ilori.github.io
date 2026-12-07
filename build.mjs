@@ -44,36 +44,34 @@ const company = p => String(p.org || '').split('·')[0].trim();
 
 const projects = load('projects').sort((a, b) => Number(a.order || 99) - Number(b.order || 99));
 const posts = load('posts').filter(p => !p.draft).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-const nowProjects = projects.filter(p => /aylo/i.test(p.org));
-const pastProjects = projects.filter(p => !/aylo/i.test(p.org));
 
 // ---------- hero chart (illustrative) ----------
 function winChart() {
-  const W = 440, H = 280, L = 48, R = 20, T = 20, B = 44;
+  const W = 440, H = 280, L = 44, R = 20, T = 24, B = 46;
   const pw = W - L - R, ph = H - T - B;
-  const bmax = 0.05, target = 0.8, flat = 0.03;
-  const p = b => 0.9 / (1 + Math.exp(-(b - 0.011) / 0.0035));
-  const x = b => L + (b / bmax) * pw, y = v => T + (1 - v) * ph;
-  let bstar = 0; while (p(bstar) < target) bstar += 0.0001;
-  const pts = []; for (let b = 0; b <= bmax + 1e-9; b += bmax / 140) pts.push(`${x(b).toFixed(1)},${y(p(b)).toFixed(1)}`);
-  const area = `M${x(0)},${y(0)} L${pts.join(' L')} L${x(bmax)},${y(0)} Z`;
-  const yt = [0, 0.25, 0.5, 0.75, 1].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text class="tick" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join('');
-  const xt = [0, 0.01, 0.02, 0.03, 0.04, 0.05].map(b => `<text class="tick" x="${x(b)}" y="${H - B + 18}" text-anchor="middle">${b === 0 ? '$0' : '$' + b.toFixed(2)}</text>`).join('');
-  const bs = bstar.toFixed(3);
-  return `<svg class="winchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Illustrative curve of win rate rising with bid and levelling off past a point. The lowest bid reaching an 80% win rate is marked.">
-  <rect class="flat-zone" x="${x(flat)}" y="${T}" width="${x(bmax) - x(flat)}" height="${ph}"/>
-  ${yt}${xt}
-  <text class="flat-label" x="${(x(flat) + x(bmax)) / 2}" y="${y(0.32)}" text-anchor="middle">past a point,</text>
-  <text class="flat-label" x="${(x(flat) + x(bmax)) / 2}" y="${y(0.32) + 15}" text-anchor="middle">wins barely move</text>
+  const target = 0.8, flat = 0.6;
+  const p = t => 0.9 / (1 + Math.exp(-(t - 0.22) / 0.07));
+  const x = t => L + t * pw, y = v => T + (1 - v) * ph;
+  let tstar = 0; while (p(tstar) < target) tstar += 0.002;
+  const pts = []; for (let t = 0; t <= 1.0001; t += 1 / 140) pts.push(`${x(t).toFixed(1)},${y(p(t)).toFixed(1)}`);
+  const area = `M${x(0)},${y(0)} L${pts.join(' L')} L${x(1)},${y(0)} Z`;
+  const grid = [0.25, 0.5, 0.75].map(v => `<line class="grid" x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
+  return `<svg class="winchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Conceptual curve: the chance of winning rises with the bid, then levels off. The lowest bid that reaches the desired outcome is marked. No employer data is shown.">
+  <rect class="flat-zone" x="${x(flat)}" y="${T}" width="${x(1) - x(flat)}" height="${ph}"/>
+  ${grid}
+  <line class="axis-line" x1="${L}" y1="${y(0)}" x2="${W - R}" y2="${y(0)}"/>
+  <line class="axis-line" x1="${L}" y1="${T}" x2="${L}" y2="${y(0)}"/>
   <path class="curve-area" d="${area}"/>
   <polyline class="curve" points="${pts.join(' ')}"/>
+  <text class="flat-label" x="${(x(flat) + x(1)) / 2}" y="${y(0.42)}" text-anchor="middle">diminishing</text>
+  <text class="flat-label" x="${(x(flat) + x(1)) / 2}" y="${y(0.42) + 15}" text-anchor="middle">returns</text>
   <line class="target" x1="${L}" x2="${W - R}" y1="${y(target)}" y2="${y(target)}"/>
-  <text class="target-label" x="${L + 6}" y="${y(target) - 8}">target 80%</text>
-  <line class="drop" x1="${x(bstar)}" x2="${x(bstar)}" y1="${y(target)}" y2="${y(0)}"/>
-  <circle class="pick" cx="${x(bstar)}" cy="${y(target)}" r="5.5"/>
-  <text class="pick-label" x="${x(bstar) + 10}" y="${y(target) + 22}">bid $${bs}</text>
-  <text class="axis" x="${L + pw / 2}" y="${H - 6}" text-anchor="middle">bid</text>
-  <text class="axis" x="14" y="${T + ph / 2}" text-anchor="middle" transform="rotate(-90 14 ${T + ph / 2})">win rate</text>
+  <text class="target-label" x="${L + 8}" y="${y(target) - 8}">desired outcome</text>
+  <line class="drop" x1="${x(tstar)}" x2="${x(tstar)}" y1="${y(target)}" y2="${y(0)}"/>
+  <circle class="pick" cx="${x(tstar)}" cy="${y(target)}" r="5.5"/>
+  <text class="pick-label" x="${x(tstar) + 10}" y="${y(target) + 22}">lowest bid that gets there</text>
+  <text class="axis" x="${L + pw / 2}" y="${H - 14}" text-anchor="middle">bid →</text>
+  <text class="axis" x="16" y="${T + ph / 2}" text-anchor="middle" transform="rotate(-90 16 ${T + ph / 2})">chance of winning →</text>
 </svg>`;
 }
 
@@ -97,6 +95,13 @@ function layout({ title, description, depth = 0, body, active = '', canonical = 
 <meta property="og:title" content="${esc(fullTitle)}">
 <meta property="og:description" content="${esc(description || site.description)}">
 <meta property="og:type" content="website">
+<meta property="og:url" content="${site.url}/${canonical || ''}">
+<meta property="og:image" content="${site.url}/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(site.name)}, ${esc(site.title)}">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <meta name="theme-color" content="#F3F4F8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0B0F1E" media="(prefers-color-scheme: dark)">
 ${canonical !== null ? `<link rel="canonical" href="${site.url}/${canonical}">` : ''}
@@ -112,9 +117,24 @@ ${posts.length ? `<link rel="alternate" type="application/rss+xml" title="${esc(
 <header class="site-head">
   <div class="wrap head-inner">
     <a class="brand" href="${r}index.html"><span class="mark" aria-hidden="true">II</span><span>${esc(site.name)}</span></a>
-    <nav aria-label="Main">${nav}</nav>
+    <div class="head-right">
+      <nav aria-label="Main">${nav}</nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+        <svg class="i-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        <svg class="i-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M4.7 15.3l1.4-1.4M13.9 6.1l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
   </div>
 </header>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.querySelector('.theme-toggle'), mq=window.matchMedia('(prefers-color-scheme: dark)');
+  function current(){ return root.getAttribute('data-theme') || (mq.matches ? 'dark' : 'light'); }
+  function label(){ var d=current()==='dark'; btn.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); btn.setAttribute('aria-pressed', String(d)); }
+  btn.addEventListener('click', function(){ var next=current()==='dark'?'light':'dark'; root.setAttribute('data-theme', next); try{localStorage.setItem('theme', next)}catch(e){} label(); });
+  mq.addEventListener && mq.addEventListener('change', label); label();
+})();
+</script>
 <main id="main">
 ${body}
 </main>
@@ -143,6 +163,7 @@ function card(p, r, featured = false) {
     <a href="${r}projects/${p.slug}.html">
       <div class="card-art">${visualFor(p.slug)}</div>
       <div class="card-body">
+        ${p.category ? `<p class="cat">${esc(p.category)}</p>` : ''}
         <p class="card-meta">${esc(company(p))} · ${esc(p.period)}${p.status ? ` · <span class="status">${esc(p.status)}</span>` : ''}</p>
         <h3 class="card-title">${esc(p.title)}</h3>
         <p class="card-tag">${esc(p.tagline || p.summary)}</p>
@@ -168,7 +189,6 @@ function postCards(r, items) {
 // ---------- pages ----------
 function home() {
   const s = site;
-  const [first, ...restNow] = nowProjects;
   const body = `
 <section class="hero">
   <div class="wrap hero-grid">
@@ -183,7 +203,7 @@ function home() {
     </div>
     <figure class="hero-fig">
       ${winChart()}
-      <figcaption><strong>What I'm working on:</strong> the lowest bid that still wins a target share of auctions. Illustrative.</figcaption>
+      <figcaption><strong>Decision intelligence:</strong> finding the lowest bid that still reaches the outcome you want. A conceptual drawing, not employer data.</figcaption>
     </figure>
   </div>
 </section>
@@ -199,13 +219,9 @@ function home() {
     <p class="eyebrow">Selected work</p>
     <h2>Things I've built</h2>
   </header>
-  <h3 class="group-label"><span>Now</span> Aylo · Ads Intelligence</h3>
   <ul class="cards">
-    ${first ? card(first, '', true) : ''}
-    ${restNow.map(p => card(p, '')).join('')}
+    ${projects.map((p, i) => card(p, '', i === 0)).join('')}
   </ul>
-  <h3 class="group-label"><span>Before</span> Public sector, startups and threat intelligence</h3>
-  <ul class="cards">${pastProjects.map(p => card(p, '')).join('')}</ul>
 </section>
 
 <section class="wrap section" id="about">
@@ -284,6 +300,7 @@ function projectPage(p, i) {
 <article class="case">
   <div class="wrap case-head">
     <p class="crumb"><a href="../index.html#work">${arrow} All work</a></p>
+    ${p.category ? `<p class="cat">${esc(p.category)}</p>` : ''}
     <p class="eyebrow">${esc(p.org)} · ${esc(p.period)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="lede">${esc(p.tagline || p.summary)}</p>

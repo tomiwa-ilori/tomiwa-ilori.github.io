@@ -3,6 +3,7 @@ title: Threat and misinformation detection
 org: Logically
 period: 2021–2023
 order: 7
+category: Machine learning
 tagline: Transformer models that lifted threat-detection accuracy by 32%.
 summary: Model upgrades to the Logically Intelligence platform that raised threat-detection accuracy by 32%, on MLOps pipelines I ran on GCP.
 stack: Python, BERT, DistilRoBERTa, Longformer, HuggingFace, Elasticsearch, Vertex AI, Pub/Sub, Cloud Composer, MLflow, FastAPI, Docker, Terraform

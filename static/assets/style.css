@@ -73,7 +73,18 @@ p { margin: 0; }
 .head-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding-block: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font: 700 17px/1 var(--display); color: var(--ink); text-decoration: none; }
 .mark { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--mint))); color: #fff; font: 600 12px/1 var(--mono); }
+.head-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .site-head nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.theme-toggle { display: inline-grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.theme-toggle:hover { border-color: var(--ink-2); }
+.theme-toggle svg { width: 18px; height: 18px; grid-area: 1 / 1; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .i-sun { display: block; }
+  :root:not([data-theme="light"]) .theme-toggle .i-moon { display: none; }
+}
 .site-head nav a { font: 500 15px/1 var(--display); color: var(--muted); text-decoration: none; padding: 9px 12px; border-radius: 999px; }
 .site-head nav a:hover { color: var(--ink); background: var(--bg-2); }
 .site-head nav a[aria-current="page"] { color: var(--ink); background: var(--tint); }
@@ -103,6 +114,7 @@ p { margin: 0; }
 .winchart { display: block; width: 100%; height: auto; }
 .winchart .grid { stroke: var(--line); stroke-width: 1; }
 .winchart .tick { fill: var(--muted); font: 11px var(--mono); }
+.winchart .axis-line { stroke: color-mix(in srgb, var(--ink) 35%, transparent); stroke-width: 1.2; }
 .winchart .axis { fill: var(--muted); font: 12px var(--mono); }
 .winchart .curve { fill: none; stroke: var(--accent); stroke-width: 2.6; stroke-linejoin: round; }
 .winchart .curve-area { fill: var(--tint); opacity: .8; stroke: none; }
@@ -153,6 +165,8 @@ p { margin: 0; }
 .cards .card:nth-child(3n) .card-art { background: color-mix(in srgb, var(--mint) 10%, var(--surface)); }
 .card-art .viz { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; }
 .card-body { display: grid; gap: 10px; padding: 20px 22px 22px; flex: 1; align-content: start; }
+.cat { justify-self: start; font: 600 12px/1 var(--display); letter-spacing: .02em; padding: 6px 10px; border-radius: 999px; background: var(--tint); color: var(--accent); }
+.case-head .cat { margin-bottom: 2px; }
 .card-meta { font: 500 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .card-meta .status { color: var(--coral); }
 .card-title { font-size: 22px; letter-spacing: -0.015em; }
@@ -314,4 +328,7 @@ p { margin: 0; }
   .pager { grid-template-columns: 1fr; }
   .pager .next { grid-column: 1; }
   .site-head nav a { padding: 8px 10px; }
+  .head-right { display: contents; }
+  .theme-toggle { order: 2; margin-left: auto; }
+  .site-head nav { order: 3; flex-basis: 100%; margin-left: -10px; }
 }

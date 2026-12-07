@@ -3,6 +3,7 @@ title: An agent that reviews ad content
 org: Aylo · Ads Intelligence
 period: 2026
 order: 5
+category: Agentic AI
 tagline: The team's first agent. It reviews ad content and recommends approve, reject or escalate.
 summary: The team's first agentic AI system, a LangGraph assistant on an open-source LLM that reviews ad content against policy and recommends approve, reject or escalate.
 stack: Python, LangGraph, Qwen 2.5, Ollama, FastAPI, Docker
