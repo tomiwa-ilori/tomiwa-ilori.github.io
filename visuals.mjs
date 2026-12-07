@@ -160,7 +160,55 @@ function smartBasket() {
     <path class="s-coral nofill" d="M24 44 q 8 -8 16 0 q 8 8 16 0"/><text class="t-small t-coral" x="24" y="64">RFID</text>`);
 }
 
+function firmex() {
+  const srcs = ['Salesforce', 'Pardot', 'Jira'];
+  const src = srcs.map((t, i) => `<rect class="f-surface s-line" x="14" y="${30 + i * 44}" width="74" height="26" rx="13"/><text class="t-small t-ink" x="51" y="${47 + i * 44}" text-anchor="middle">${t}</text>
+    <path class="s-line nofill" d="M88 ${43 + i * 44} C 104 ${43 + i * 44}, 104 90, 116 90"/>`).join('');
+  let dag = '';
+  const nodes = [[128, 70], [128, 110], [158, 56], [158, 90], [158, 124], [188, 76], [188, 106]];
+  const edges = [[0, 2], [0, 3], [1, 3], [1, 4], [2, 5], [3, 5], [3, 6], [4, 6]];
+  edges.forEach(([a, b]) => { dag += `<line class="s-line" x1="${nodes[a][0]}" y1="${nodes[a][1]}" x2="${nodes[b][0]}" y2="${nodes[b][1]}"/>`; });
+  dag += nodes.map(([x, y], i) => `<circle class="${i === 3 ? 'f-coral' : 'f-accent'}" cx="${x}" cy="${y}" r="6"/>`).join('');
+  return svg('Illustration: business sources flowing through an Airflow pipeline, encryption and a warehouse into a forecast', `
+    ${src}
+    <rect class="s-line nofill dash" x="114" y="40" width="88" height="100" rx="12"/>
+    ${dag}
+    <text class="t-small" x="158" y="156" text-anchor="middle">70+ DAGs</text>
+    <line class="s-line" x1="202" y1="90" x2="216" y2="90"/>
+    <rect class="f-ink" x="216" y="72" width="36" height="36" rx="8"/>
+    <path class="s-on nofill" d="M228 88 v-4 a6 6 0 0 1 12 0 v4"/><rect class="f-surface" x="226" y="88" width="16" height="12" rx="2"/>
+    <text class="t-small" x="234" y="124" text-anchor="middle">encrypt</text>
+    <line class="s-line" x1="252" y1="90" x2="262" y2="90"/>
+    <rect class="f-surface s-line" x="262" y="46" width="48" height="88" rx="8"/>
+    <polyline class="s-accent thick" points="270,116 280,104 290,108 302,80"/>
+    <path class="s-coral nofill dash" d="M302 80 L 306 70"/>
+    <text class="t-small" x="286" y="152" text-anchor="middle">forecast</text>`);
+}
+
+function speakerScout() {
+  const r = rng(5); let cloud = '';
+  for (let i = 0; i < 26; i++) { const x = 118 + r() * 70, y = 40 + r() * 100; cloud += `<circle class="${i % 9 === 0 ? 'f-coral' : 'f-accent'}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 9 === 0 ? 5 : 3.2}" opacity="${i % 9 === 0 ? 1 : 0.55}"/>`; }
+  const rows = [['Speaker A', 0.92, 'f-mint'], ['Speaker B', 0.78, 'f-accent'], ['Speaker C', 0.61, 'f-accent']];
+  const list = rows.map(([n, v, c], i) => `<text class="t-small t-ink" x="236" y="${58 + i * 34}">${n}</text>
+    <rect class="f-line" x="236" y="${64 + i * 34}" width="68" height="7" rx="3.5"/><rect class="${c}" x="236" y="${64 + i * 34}" width="${68 * v}" height="7" rx="3.5"/>`).join('');
+  return svg('Illustration: an organizer question, a vector search over speaker bios, and a ranked speaker shortlist', `
+    <rect class="f-surface s-line" x="14" y="68" width="88" height="44" rx="10"/>
+    <text class="t-small t-ink" x="58" y="86" text-anchor="middle">"AI speaker</text>
+    <text class="t-small t-ink" x="58" y="100" text-anchor="middle">for founders"</text>
+    <line class="s-line" x1="102" y1="90" x2="114" y2="90"/>
+    <ellipse class="f-tint" cx="153" cy="90" rx="44" ry="58"/>
+    ${cloud}
+    <text class="t-small" x="153" y="166" text-anchor="middle">FAISS search</text>
+    <line class="s-line" x1="197" y1="90" x2="210" y2="90"/>
+    <circle class="f-ink" cx="216" cy="90" r="0"/>
+    <rect class="f-surface s-line" x="224" y="34" width="88" height="112" rx="10"/>
+    ${list}
+    <text class="t-small" x="268" y="166" text-anchor="middle">shortlist</text>`);
+}
+
 const VISUALS = {
+  'firmex-data-engineering': firmex,
+  'speaker-scout': speakerScout,
   'bid-tracking': bidTracking,
   'bid-recommendation': winCurve,
   'click-prediction': clickPrediction,

@@ -1,8 +1,7 @@
 ---
 title: Bid recommendation
 org: Aylo · Ads Intelligence
-period: 2026
-order: 2
+order: 7
 category: Decision intelligence
 tagline: The lowest bid that still wins a target share of auctions.
 summary: Telling an advertiser the lowest bid they need to win a target share of auctions, built on what our bid tracking revealed.

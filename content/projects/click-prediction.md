@@ -1,8 +1,7 @@
 ---
 title: Faster, sharper click prediction
 org: Aylo · Ads Intelligence
-period: 2026
-order: 3
+order: 4
 category: Machine learning
 tagline: A sharper click model, and a faster service to run it.
 summary: A more accurate click-prediction model, and a faster serving stack with more capacity, for high-volume ad traffic.

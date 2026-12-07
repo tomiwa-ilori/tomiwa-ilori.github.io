@@ -1,8 +1,7 @@
 ---
 title: Search and data pipelines for Karto
 org: HelpSeeker Technologies
-period: 2023
-order: 8
+order: 10
 category: NLP and search
 tagline: Automated ingestion and smarter search for the Karto platform.
 summary: Automated ingestion for the Karto platform and a document similarity model that made search results more relevant.

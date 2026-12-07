@@ -164,7 +164,7 @@ function card(p, r, featured = false) {
       <div class="card-art">${visualFor(p.slug)}</div>
       <div class="card-body">
         ${p.category ? `<p class="cat">${esc(p.category)}</p>` : ''}
-        <p class="card-meta">${esc(company(p))} · ${esc(p.period)}${p.status ? ` · <span class="status">${esc(p.status)}</span>` : ''}</p>
+        <p class="card-meta">${esc(p.org)}${p.status ? ` · <span class="status">${esc(p.status)}</span>` : ''}</p>
         <h3 class="card-title">${esc(p.title)}</h3>
         <p class="card-tag">${esc(p.tagline || p.summary)}</p>
         ${chips(list(p.stack).slice(0, 3), 'chips small')}
@@ -301,15 +301,14 @@ function projectPage(p, i) {
   <div class="wrap case-head">
     <p class="crumb"><a href="../index.html#work">${arrow} All work</a></p>
     ${p.category ? `<p class="cat">${esc(p.category)}</p>` : ''}
-    <p class="eyebrow">${esc(p.org)} · ${esc(p.period)}</p>
+    <p class="eyebrow">${esc(p.org)}</p>
     <h1>${esc(p.title)}</h1>
     <p class="lede">${esc(p.tagline || p.summary)}</p>
   </div>
   <div class="wrap">
     <div class="case-art">${visualFor(p.slug)}</div>
     <dl class="glance">
-      <div><dt>Company</dt><dd>${esc(company(p))}</dd></div>
-      <div><dt>When</dt><dd>${esc(p.period)}</dd></div>
+      <div><dt>Where</dt><dd>${esc(p.org)}</dd></div>
       ${p.status ? `<div><dt>Status</dt><dd>${esc(p.status)}</dd></div>` : ''}
       <div class="wide"><dt>Stack</dt><dd>${chips(list(p.stack), 'chips small')}</dd></div>
     </dl>

@@ -1,8 +1,7 @@
 ---
 title: Reading ad images before they run
 org: Aylo · Ads Intelligence
-period: 2026
-order: 4
+order: 8
 category: Applied AI
 tagline: Know what's in an ad image, and whether it'll get clicked, before it runs.
 summary: A CLIP model that predicts how clickable an ad image will be before it runs, and a Moondream2 service that describes and categorizes any ad image.

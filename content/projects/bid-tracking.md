@@ -1,7 +1,6 @@
 ---
 title: Who's winning our auctions
 org: Aylo · Ads Intelligence
-period: 2026
 order: 1
 category: Data engineering
 tagline: Who won each auction, who beat us, and by how much. Every day.
